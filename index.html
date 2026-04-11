@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食品安全培训系统 - 课程列表</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px 15px;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+        .header-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .header h1 { font-size: 1.4em; margin-bottom: 8px; }
+        .header p { opacity: 0.7; font-size: 0.9em; }
+        
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .course-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .course-icon {
+            width: 50px; height: 50px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4em; font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .course-info h3 { 
+            font-size: 1.05em; 
+            margin-bottom: 4px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .course-info p { font-size: 0.85em; opacity: 0.7; }
+        
+        .badge {
+            background: #e67e22;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            opacity: 0.5;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icon">📚</div>
+        <h1>食品安全培训系统</h1>
+        <p>点击课程开始学习，支持语音讲解</p>
+    </div>
+    
+    <div class="course-list">
+        <a href="course1/index.html" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #1e3a5f, #2e7d6b);">H</div>
+            <div class="course-info">
+                <h3>HACCP内审员培训<span class="badge">19页</span></h3>
+                <p>掌握HACCP七大原理，企业认证必备</p>
+            </div>
+        </a>
+        
+        <a href="course2/index.html" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #e67e22, #d35400);">新</div>
+            <div class="course-info">
+                <h3>从业人员岗前培训<span class="badge">20页</span></h3>
+                <p>新员工入职必修，快速掌握基础知识</p>
+            </div>
+        </a>
+        
+        <a href="course3/index.html" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #27ae60, #229954);">在</div>
+            <div class="course-info">
+                <h3>从业人员在岗培训<span class="badge">43页</span></h3>
+                <p>在岗员工持续教育，最全面的实操课程</p>
+            </div>
+        </a>
+        
+        <a href="course4/index.html" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #8e44ad, #6c3483);">责</div>
+            <div class="course-info">
+                <h3>企业负责人培训<span class="badge">19页</span></h3>
+                <p>企业主/管理层必修，法律责任与管理要点</p>
+            </div>
+        </a>
+        
+        <a href="course5/index.html" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #c0392b, #922b21);">管</div>
+            <div class="course-info">
+                <h3>食品安全管理员培训<span class="badge">46页</span></h3>
+                <p>食安管理员岗位认证，一品一码全覆盖</p>
+            </div>
+        </a>
+        
+        <a href="https://fjvr.cqmcloud.cn/#/home" target="_blank" class="course-card">
+            <div class="course-icon" style="background: linear-gradient(135deg, #2980b9, #8e44ad);">餐</div>
+            <div class="course-info">
+                <h3>餐饮服务食安合规指引<span class="badge" style="background: #3498db;">外部</span></h3>
+                <p>餐饮服务食安合规指引</p>
+            </div>
+        </a>
+    </div>
+    
+    <div class="footer">
+        <p>© 2025 福建省食品安全培训系统</p>
+        <p>共147页课程 · 支持手机/电脑学习</p>
+    </div>
+</body>
+</html>

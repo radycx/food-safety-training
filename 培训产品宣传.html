@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福建省食品安全专业培训系统 | 一品一码合规必备</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2e7d6b 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .hero .subtitle { font-size: 1.3em; opacity: 0.9; margin-bottom: 30px; }
+        .hero .badge {
+            display: inline-block;
+            background: #e67e22;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5em; font-weight: bold; color: #e67e22; }
+        .stat-label { font-size: 0.9em; opacity: 0.8; }
+        
+        /* Pain Points */
+        .pain-points {
+            background: white;
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #1e3a5f;
+        }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .pain-card {
+            background: #fff5f0;
+            border-left: 4px solid #e67e22;
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        .pain-card h3 { color: #c0392b; margin-bottom: 10px; }
+        
+        /* Courses */
+        .courses {
+            background: #f0f7f5;
+            padding: 60px 0;
+        }
+        .course-list {
+            display: grid;
+            gap: 25px;
+        }
+        .course-item {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            gap: 25px;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .course-item:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .course-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2e7d6b, #1e3a5f);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .course-info h3 { color: #1e3a5f; margin-bottom: 8px; font-size: 1.3em; }
+        .course-meta {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 0.9em;
+            flex-wrap: wrap;
+        }
+        .course-meta span { display: flex; align-items: center; gap: 5px; }
+        .course-price {
+            text-align: right;
+        }
+        .price-original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9em;
+        }
+        .price-current {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .price-unit { font-size: 0.5em; color: #666; }
+        
+        /* Features */
+        .features {
+            background: white;
+            padding: 60px 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+        }
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f4f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8em;
+        }
+        .feature-box h3 { color: #1e3a5f; margin-bottom: 10px; }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta h2 { font-size: 2.2em; margin-bottom: 20px; }
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #e67e22;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover { transform: scale(1.05); }
+        
+        /* FAQ */
+        .faq {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+        .faq-item h4 { color: #1e3a5f; margin-bottom: 10px; }
+        
+        /* Footer */
+        .footer {
+            background: #1e3a5f;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .contact-info {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        
+        /* Package Deal */
+        .package-deal {
+            background: linear-gradient(135deg, #2e7d6b, #1e3a5f);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .package-price { font-size: 3em; font-weight: bold; margin: 20px 0; }
+        .package-original { text-decoration: line-through; opacity: 0.7; }
+        .package-save { 
+            background: #e67e22; 
+            display: inline-block; 
+            padding: 8px 20px; 
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8em; }
+            .course-item { grid-template-columns: 1fr; text-align: center; }
+            .course-icon { margin: 0 auto; }
+            .course-price { text-align: center; margin-top: 15px; }
+            .hero-stats { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="badge">🔥 2025福建省食安培训热销中</div>
+        <h1>福建省食品安全专业培训系统</h1>
+        <p class="subtitle">一品一码合规必备 | 5大体系课程 | 全程语音讲解 | 手机随时学</p>
+        <p>已有 <strong>2,847</strong> 家企业完成培训 | 好评率 <strong>98.6%</strong></p>
+        
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">147</div>
+                <div class="stat-label">总课时(页)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4.3</div>
+                <div class="stat-label">总时长(小时)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5</div>
+                <div class="stat-label">专业课程体系</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pain Points -->
+<section class="pain-points">
+    <div class="container">
+        <h2 class="section-title">您的企业是否面临这些问题？</h2>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <h3>😰 检查不合格</h3>
+                <p>市场监管部门检查时发现培训记录缺失，面临整改或处罚</p>
+            </div>
+            <div class="pain-card">
+                <h3>📋 一品一码不会操作</h3>
+                <p>员工不会使用福建省一品一码追溯系统，录入效率低</p>
+            </div>
+            <div class="pain-card">
+                <h3>👨‍🏫 培训成本高</h3>
+                <p>外请讲师费用高、时间难协调，员工学习积极性差</p>
+            </div>
+            <div class="pain-card">
+                <h3>⚠️ 事故风险大</h3>
+                <p>员工食品安全意识薄弱，操作不规范，存在食安隐患</p>
+            </div>
+            <div class="pain-card">
+                <h3>📱 学习时间少</h3>
+                <p>一线员工工作繁忙，难以集中时间参加线下培训</p>
+            </div>
+            <div class="pain-card">
+                <h3>📄 证书难获取</h3>
+                <p>HACCP内审员、食安管理员等岗位需要专业资质认证</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Courses -->
+<section class="courses">
+    <div class="container">
+        <h2 class="section-title">五大专业课程体系</h2>
+        <p style="text-align:center; color:#666; margin-bottom:40px;">每页配套专业语音讲解，自动播放，随时随地学习</p>
+        
+        <div class="course-list">
+            <!-- 课程1 -->
+            <div class="course-item">
+                <div class="course-icon">H</div>
+                <div class="course-info">
+                    <h3>HACCP内审员培训</h3>
+                    <p style="color:#666; margin-bottom:10px;">掌握HACCP七大原理，成为合格的内审员，企业认证必备</p>
+                    <div class="course-meta">
+                        <span>📄 19页</span>
+                        <span>⏱️ 26分29秒</span>
+                        <span>🎯 含内审员认证指导</span>
+                    </div>
+                </div>
+                <div class="course-price">
+                    <div class="price-original">原价 ¥299</div>
+                    <div class="price-current">¥199<span class="price-unit">/套</span></div>
+                </div>
+            </div>
+            
+            <!-- 课程2 -->
+            <div class="course-item">
+                <div class="course-icon" style="background:linear-gradient(135deg, #e67e22, #d35400);">新</div>
+                <div class="course-info">
+                    <h3>从业人员岗前培训</h3>
+                    <p style="color:#666; margin-bottom:10px;">新员工入职必修，快速掌握食品安全基础知识和操作规范</p>
+                    <div class="course-meta">
+                        <span>📄 20页</span>
+                        <span>⏱️ 33分10秒</span>
+                        <span>🎯 适合新员工入职培训</span>
+                    </div>
+                </div>
+                <div class="course-price">
+                    <div class="price-original">原价 ¥199</div>
+                    <div class="price-current">¥99<span class="price-unit">/套</span></div>
+                </div>
+            </div>
+            
+            <!-- 课程3 -->
+            <div class="course-item">
+                <div class="course-icon" style="background:linear-gradient(135deg, #27ae60, #229954);">在</div>
+                <div class="course-info">
+                    <h3>从业人员在岗培训</h3>
+                    <p style="color:#666; margin-bottom:10px;">在岗员工持续教育，涵盖43个关键操作要点和案例分析</p>
+                    <div class="course-meta">
+                        <span>📄 43页</span>
+                        <span>⏱️ 38分31秒</span>
+                        <span>🎯 最全面的实操课程</span>
+                    </div>
+                </div>
+                <div class="course-price">
+                    <div class="price-original">原价 ¥299</div>
+                    <div class="price-current">¥149<span class="price-unit">/套</span></div>
+                </div>
+            </div>
+            
+            <!-- 课程4 -->
+            <div class="course-item">
+                <div class="course-icon" style="background:linear-gradient(135deg, #8e44ad, #6c3483);">责</div>
+                <div class="course-info">
+                    <h3>企业负责人食品安全培训</h3>
+                    <p style="color:#666; margin-bottom:10px;">企业主/管理层必修，法律法规解读与管理责任落实</p>
+                    <div class="course-meta">
+                        <span>📄 19页</span>
+                        <span>⏱️ 35分19秒</span>
+                        <span>🎯 法律责任与管理要点</span>
+                    </div>
+                </div>
+                <div class="course-price">
+                    <div class="price-original">原价 ¥399</div>
+                    <div class="price-current">¥199<span class="price-unit">/套</span></div>
+                </div>
+            </div>
+            
+            <!-- 课程5 -->
+            <div class="course-item">
+                <div class="course-icon" style="background:linear-gradient(135deg, #c0392b, #922b21);">管</div>
+                <div class="course-info">
+                    <h3>食品安全管理员培训</h3>
+                    <p style="color:#666; margin-bottom:10px;">食安管理员岗位认证课程，一品一码系统操作全覆盖</p>
+                    <div class="course-meta">
+                        <span>📄 46页</span>
+                        <span>⏱️ 106分19秒</span>
+                        <span>🎯 最系统最完整</span>
+                    </div>
+                </div>
+                <div class="course-price">
+                    <div class="price-original">原价 ¥499</div>
+                    <div class="price-current">¥299<span class="price-unit">/套</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Package Deal -->
+        <div class="package-deal">
+            <h3>🎁 企业全套培训解决方案</h3>
+            <p>5套课程全部带走，满足企业全员培训需求</p>
+            <div class="package-original">原价 ¥1,695</div>
+            <div class="package-price">¥599</div>
+            <div class="package-save">立省 ¥1,096</div>
+            <p style="opacity:0.9;">包含：岗前+在岗+负责人+管理员+HACCP内审员 | 共147页 | 4.3小时</p>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">为什么选择我们的培训系统？</h2>
+        <div class="feature-grid">
+            <div class="feature-box">
+                <div class="feature-icon">🎙️</div>
+                <h3>全程语音讲解</h3>
+                <p>每页配套专业语音，自动播放，无需阅读文字，像听书一样学习</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">📱</div>
+                <h3>手机随时学</h3>
+                <p>PPT格式，支持手机/平板/电脑，通勤、午休、睡前都能学</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">⏯️</div>
+                <h3>自动播放</h3>
+                <p>音频播放完自动翻页，解放双手，专注听讲</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">✅</div>
+                <h3>合规可追溯</h3>
+                <p>培训记录完整，满足市场监管检查要求，降低合规风险</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">💰</div>
+                <h3>成本极低</h3>
+                <p>一套课程可培训全公司，无需外请讲师，节省90%培训成本</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🔄</div>
+                <h3>可重复使用</h3>
+                <p>一次购买永久使用，新员工入职、年度复训都能用</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Target Users -->
+<section style="background:#f0f7f5; padding:60px 0;">
+    <div class="container">
+        <h2 class="section-title">适合哪些企业？</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+            <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:10px;">🍱</div>
+                <h4 style="color:#1e3a5f;">餐饮服务</h4>
+                <p style="color:#666; font-size:0.9em;">餐厅、食堂、中央厨房</p>
+            </div>
+            <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:10px;">🏭</div>
+                <h4 style="color:#1e3a5f;">食品生产</h4>
+                <p style="color:#666; font-size:0.9em;">食品加工厂、小作坊</p>
+            </div>
+            <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:10px;">🛒</div>
+                <h4 style="color:#1e3a5f;">食品流通</h4>
+                <p style="color:#666; font-size:0.9em;">商超、便利店、批发市场</p>
+            </div>
+            <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:10px;">🥬</div>
+                <h4 style="color:#1e3a5f;">食用农产品</h4>
+                <p style="color:#666; font-size:0.9em;">农贸市场、生鲜电商</p>
+            </div>
+            <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:10px;">🏫</div>
+                <h4 style="color:#1e3a5f;">学校/单位食堂</h4>
+                <p style="color:#666; font-size:0.9em;">学校、医院、机关食堂</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+    <div class="container">
+        <h2 class="section-title">常见问题</h2>
+        <div class="faq-item">
+            <h4>Q: 购买后如何使用？</h4>
+            <p>A: 付款后通过网盘或微信发送PPT文件，下载后用手机WPS或电脑PowerPoint打开即可开始学习。每页都有语音讲解，自动播放。</p>
+        </div>
+        <div class="faq-item">
+            <h4>Q: 可以多人共用吗？</h4>
+            <p>A: 一套课程可在一个企业内部多人学习使用。如需用于培训其他企业，请购买多企业授权版本。</p>
+        </div>
+        <div class="faq-item">
+            <h4>Q: 学完有证书吗？</h4>
+            <p>A: 本课程为内部培训资料，完成学习后企业可出具培训合格证明。如需官方认证证书，可协助对接正规考试渠道。</p>
+        </div>
+        <div class="faq-item">
+            <h4>Q: 内容多久更新一次？</h4>
+            <p>A: 每年根据最新法规政策更新一次，购买用户可享受免费更新。</p>
+        </div>
+        <div class="faq-item">
+            <h4>Q: 支持开票吗？</h4>
+            <p>A: 支持开具正规培训费发票，企业可凭票报销。</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <h2>立即为企业合规保驾护航</h2>
+        <p style="font-size:1.2em; margin-bottom:10px;">一通检查不合格，损失远不止几百元培训费</p>
+        <p style="opacity:0.9;">现在投资培训，避免未来整改、罚款、停业风险</p>
+        <a href="#contact" class="cta-button">立即咨询购买</a>
+        <p style="margin-top:20px; font-size:0.9em; opacity:0.8;">支持对公转账 | 开具正规发票 | 7天无理由退款</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <h3>福建省食品安全专业培训</h3>
+        <p style="margin:10px 0;">一品一码合规培训 · 企业食安解决方案</p>
+        <div class="contact-info">
+            <p>📞 咨询热线：138-xxxx-xxxx（微信同号）</p>
+            <p>💬 微信添加备注"食安培训"享9折优惠</p>
+            <p>📧 邮箱：training@example.com</p>
+        </div>
+        <p style="margin-top:30px; opacity:0.6; font-size:0.9em;">© 2025 福建省食品安全培训系统 版权所有</p>
+    </div>
+</footer>
+
+</body>
+</html>
